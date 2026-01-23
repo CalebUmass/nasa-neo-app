@@ -11,7 +11,7 @@ function NEODashboard() {
     async function getNEOs() {
       setLoading(true);
       const data = await fetchNEOs(page);
-      setNeos(data.near_earth_objects);
+      setNeos(data);
       setLoading(false);
     }
 
