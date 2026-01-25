@@ -8,6 +8,8 @@ function NEODashboard() {
   const [loading, setLoading] = useState(true);
   const [page, setPage] = useState(0);
   const [query, setQuery] = useState("");
+  const [diameterMin, setDiameterMin] = useState("");
+  const [diameterMax, setDiameterMax] = useState("");
 
   useEffect(() => {
     async function getNEOs() {
@@ -25,13 +27,27 @@ function NEODashboard() {
     getNEOs();
   }, [page]);
 
-  const filteredNeos = neos.filter((neo) =>
-    neo.name.toLowerCase().includes(query.toLowerCase())
-  );
+  const filteredNeos = neos.filter((neo) => {
+    const nameMatch = neo.name.toLowerCase().includes(query.toLowerCase());
+    const diameterMax_m = neo.estimated_diameter.meters.estimated_diameter_max;
+    const diameterMin_m = neo.estimated_diameter.meters.estimated_diameter_min;
+    
+    const minMatch = diameterMin === "" || diameterMin_m >= diameterMin;
+    const maxMatch = diameterMax === "" || diameterMax_m <= diameterMax;
+    
+    return nameMatch && minMatch && maxMatch;
+  });
 
   return (
     <div>
-      <NEOSearch query={query} setQuery={setQuery} />
+      <NEOSearch 
+        query={query} 
+        setQuery={setQuery} 
+        diameterMin={diameterMin}
+        setDiameterMin={setDiameterMin}
+        diameterMax={diameterMax}
+        setDiameterMax={setDiameterMax}
+      />
       <h2>Near-Earth Objects</h2>
       <h3 className="page-number">Page {page + 1}</h3> {/* Page number display */}
       {loading ? <p>Loading...</p> : (
