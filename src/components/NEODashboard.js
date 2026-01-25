@@ -4,7 +4,7 @@ import NEOCard from "./NEOCard";
 import NEOSearch from "./NEOSearch";
 
 /**
- * NEODashboard component - Main dashboard for browsing and filtering NEOs
+ * NEODashboard component. Main dashboard for browsing and filtering NEOs
  * Manages state for:
  *   - NEO data from API
  *   - Loading state
