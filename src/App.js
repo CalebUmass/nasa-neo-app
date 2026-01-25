@@ -6,7 +6,6 @@ function App() {
   return (
     <div className="App">
       <h1>NASA Near-Earth Object Dashboard</h1>
-      <h1>Search</h1>
       <NEODashboard />
     </div>
   );
