@@ -10,8 +10,12 @@ function NEODashboard() {
   useEffect(() => {
     async function getNEOs() {
       setLoading(true);
+
       const data = await fetchNEOs(page);
       setNeos(data);
+
+      console.log("NEOs:", data);
+
       setLoading(false);
     }
 

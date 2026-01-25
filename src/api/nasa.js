@@ -15,6 +15,7 @@ export async function fetchNEOs(page = 0, size = 20) {
     }
 
     const data = await response.json();
+    console.log(data);
     return data.near_earth_objects ?? [];
   } catch (error) {
     console.error("Failed to fetch NEOs:", error);
