@@ -1,5 +1,16 @@
 import React from "react";
 
+/**
+ * NEOSearch component - Search and filter interface
+ * Allows users to filter NEOs by name, diameter range, and hazard status
+ * Props:
+ *   - query: Text search for NEO names
+ *   - setQuery: Function to update name search
+ *   - diameterMin/Max: Range filters for asteroid diameter
+ *   - setDiameterMin/Max: Functions to update diameter filters
+ *   - hazardousOnly: Boolean to filter for hazardous asteroids only
+ *   - setHazardousOnly: Function to toggle hazardous filter
+ */
 function NEOSearch({ query, setQuery, diameterMin, setDiameterMin, diameterMax, setDiameterMax, hazardousOnly, setHazardousOnly }) {
   return (
     <div className="neo-search-container">

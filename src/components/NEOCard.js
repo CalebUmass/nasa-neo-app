@@ -1,8 +1,16 @@
 import React from "react";
 
+/**
+ * NEOCard component - Displays information about a single Near-Earth Object
+ * Props:
+ *   - neo: Object containing NEO data from NASA API
+ *     Includes: name, hazard status, diameter estimates, NASA JPL link
+ */
 function NEOCard({ neo }) {
+  // Destructure relevant properties from the NEO object
   const { name, is_potentially_hazardous_asteroid, estimated_diameter, nasa_jpl_url } = neo;
 
+  // Extract diameter measurements in meters
   const diameterMeters = estimated_diameter.meters;
   return (
     <div className="neo-card">
