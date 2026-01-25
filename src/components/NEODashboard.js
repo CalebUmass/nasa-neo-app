@@ -10,6 +10,7 @@ function NEODashboard() {
   const [query, setQuery] = useState("");
   const [diameterMin, setDiameterMin] = useState("");
   const [diameterMax, setDiameterMax] = useState("");
+  const [hazardousOnly, setHazardousOnly] = useState(false);
 
   useEffect(() => {
     async function getNEOs() {
@@ -34,8 +35,9 @@ function NEODashboard() {
     
     const minMatch = diameterMin === "" || diameterMin_m >= diameterMin;
     const maxMatch = diameterMax === "" || diameterMax_m <= diameterMax;
+    const hazardMatch = !hazardousOnly || neo.is_potentially_hazardous_asteroid;
     
-    return nameMatch && minMatch && maxMatch;
+    return nameMatch && minMatch && maxMatch && hazardMatch;
   });
 
   return (
@@ -47,6 +49,8 @@ function NEODashboard() {
         setDiameterMin={setDiameterMin}
         diameterMax={diameterMax}
         setDiameterMax={setDiameterMax}
+        hazardousOnly={hazardousOnly}
+        setHazardousOnly={setHazardousOnly}
       />
       <h2>Near-Earth Objects</h2>
       <h3 className="page-number">Page {page + 1}</h3> {/* Page number display */}
