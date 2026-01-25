@@ -32,6 +32,7 @@ function NEODashboard() {
     <div>
       <NEOSearch query={query} setQuery={setQuery} />
       <h2>Near-Earth Objects</h2>
+      <h3 className="page-number">Page {page + 1}</h3> {/* Page number display */}
       {loading ? <p>Loading...</p> : (
         <div className="neo-list">
           {filteredNeos.map((neo) => <NEOCard key={neo.id} neo={neo} />)}
